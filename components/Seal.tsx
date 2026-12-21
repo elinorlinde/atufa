@@ -1,0 +1,71 @@
+// חותמת השעווה של עטופה (שכבה 1 במערכת העיצוב). ה-sprite נטען פעם אחת ב-layout.
+export function SealSprite() {
+  return (
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+      <defs>
+        <path
+          id="seal-shape"
+          d="M108.4 66.5 Q108.8 73.1 105.6 78.8 Q102.4 84.5 99.4 90.5 Q96.4 96.4 90.3 99.2 Q84.2 102.0 78.6 105.1 Q72.9 108.3 66.5 110.1 Q60.0 112.0 53.7 109.7 Q47.3 107.3 41.0 105.5 Q34.8 103.7 30.4 98.8 Q26.1 93.9 20.9 89.7 Q15.8 85.5 14.0 79.2 Q12.2 72.8 11.1 66.4 Q10.0 60.0 9.9 53.3 Q9.8 46.5 13.9 41.1 Q18.0 35.8 21.3 30.2 Q24.6 24.6 29.6 20.2 Q34.5 15.8 41.0 14.7 Q47.6 13.6 53.8 11.6 Q60.0 9.5 66.4 10.8 Q72.8 12.2 79.3 13.8 Q85.8 15.4 90.0 20.6 Q94.3 25.7 98.8 30.4 Q103.3 35.0 105.3 41.2 Q107.3 47.3 107.7 53.7 Q108.0 60.0 108.4 66.5 Z"
+        />
+        <symbol id="logo" viewBox="0 0 120 120">
+          <use href="#seal-shape" fill="var(--seal, #A8505F)" />
+          <circle cx="60" cy="60" r="38" fill="none" stroke="var(--seal-ink, #F4EDE3)" strokeWidth="1.5" />
+          <text x="60" y="70" textAnchor="middle" fontFamily="var(--font-bellefair), serif" fontSize="30" fill="var(--seal-ink, #F4EDE3)">
+            עטופה
+          </text>
+        </symbol>
+        <symbol id="seal-blank" viewBox="0 0 120 120">
+          <use href="#seal-shape" fill="var(--seal, #A8505F)" />
+          <circle cx="60" cy="60" r="38" fill="none" stroke="var(--seal-ink, #F4EDE3)" strokeWidth="1.5" />
+          <text x="60" y="73" textAnchor="middle" fontFamily="var(--font-bellefair), serif" fontSize="40" fill="var(--seal-ink, #F4EDE3)">
+            ע
+          </text>
+        </symbol>
+      </defs>
+    </svg>
+  );
+}
+
+type SealProps = { kind?: "logo" | "blank"; className?: string; style?: React.CSSProperties; label?: string };
+export function Seal({ kind = "logo", className, style, label }: SealProps) {
+  return (
+    <svg viewBox="0 0 120 120" className={className} style={style} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <use href={kind === "logo" ? "#logo" : "#seal-blank"} />
+    </svg>
+  );
+}
+
+/** חותמת עגולה עם טקסט מסביב: "עטופה ביד". אלמנט סוגר ומיתוג באותו רגע (craft §2). */
+export function RoundStamp({ className, id = "ring" }: { className?: string; id?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 160 160" aria-hidden="true">
+      <defs>
+        <path id={id} d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" />
+      </defs>
+      <circle cx="80" cy="80" r="76" fill="var(--paper)" stroke="var(--rose)" strokeWidth="2" />
+      <g className="spin">
+        <text fontFamily="var(--font-heebo)" fontWeight="700" fontSize="13" letterSpacing="2" fill="var(--rose)">
+          <textPath href={`#${id}`}>עטופה ביד · דייט עיוור עם ספר · מאז 2026 ·</textPath>
+        </text>
+      </g>
+      <circle cx="80" cy="80" r="48" fill="none" stroke="var(--rose)" strokeWidth="1" strokeDasharray="2 4" />
+      <use href="#logo" x="44" y="44" width="72" height="72" />
+    </svg>
+  );
+}
+
+/** קצה נייר קרוע: נקודות קבועות (seed), כדי שהשרת והדפדפן יציירו אותו דבר. */
+export function TearEdge({ side = "top", seed = 7 }: { side?: "top" | "bottom"; seed?: number }) {
+  let s = seed;
+  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const pts: string[] = ["0,28"];
+  for (let x = 0; x <= 1200; x += 24) pts.push(`${x},${(4 + rnd() * 20).toFixed(1)}`);
+  pts.push("1200,28");
+  return (
+    <div className={`tear-edge ${side}`} aria-hidden="true">
+      <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
+        <polygon points={pts.join(" ")} fill="currentColor" />
+      </svg>
+    </div>
+  );
+}

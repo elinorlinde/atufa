@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פריים הירו · עטופה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Heebo:wght@400;500;700&family=Amatic+SC:wght@700&display=swap">
+<style>
+:root{
+  --paper:#F4EDE3;--cocoa:#3A2A22;--rose:#A8505F;--sheet:#FBF7F1;--kraft:#E6D3BE;--kraft-deep:#C9AE8E;--rose-deep:#8E3F4C;
+  --ink-70:rgba(58,42,34,.78);--ink-12:rgba(58,42,34,.12);--ink-24:rgba(58,42,34,.24);
+  --f-display:'Bellefair',serif;--f-body:'Heebo',system-ui,sans-serif;--f-hand:'Amatic SC','Heebo',cursive;
+  --t-huge:72px;--t-sub:24px;--t-body:16px;--t-tiny:12px;--t-clue:28px;
+  --s-in:24px;--s-group:32px;--s-item:12px;--r-pill:999px;--r-frame:24px;
+  --shadow-lift:0 12px 24px -12px rgba(58,42,34,.32);
+}
+@media (min-width:768px){:root{--t-huge:128px;--t-sub:28px;--t-body:18px;--t-tiny:14px;--t-clue:32px;--s-in:48px;--s-group:40px;--s-item:16px}}
+@media (min-width:1200px){:root{--t-huge:176px;--t-sub:32px;--t-body:20px;--t-tiny:16px;--t-clue:36px;--s-in:64px;--s-group:48px;--s-item:16px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--cocoa);font:400 var(--t-body)/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+.tiny{font-size:var(--t-tiny);line-height:1.4;font-weight:700;letter-spacing:.04em}
+.top{height:64px;display:flex;align-items:center;gap:var(--s-group);padding-inline:var(--s-in);box-shadow:0 1px 0 var(--ink-12);position:relative;z-index:5;background:var(--paper)}
+.brand{display:flex;align-items:center;gap:12px;font:400 24px/1 var(--f-display);text-decoration:none;color:inherit}
+.top nav{display:flex;gap:4px;margin-inline-start:auto}
+.top nav a{font-size:var(--t-tiny);font-weight:500;padding:8px 12px;border-radius:var(--r-pill);text-decoration:none;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 32px;border-radius:var(--r-pill);background:var(--rose);color:#fff;font:700 var(--t-body)/1.2 var(--f-body);text-decoration:none;box-shadow:var(--shadow-lift);white-space:nowrap}
+.btn.sm{height:40px;padding:0 20px;font-size:var(--t-tiny)}
+.cart{font-size:var(--t-tiny);font-weight:500;text-decoration:none;color:inherit}
+@media (max-width:767px){.top nav,.top .btn{display:none}.cart{margin-inline-start:auto}}
+
+/* hero */
+.hero{height:calc(100svh - 64px);display:grid;position:relative;overflow:clip}
+.hero-text{display:grid;align-content:center;gap:var(--s-group);padding-inline:var(--s-in);position:relative;z-index:2}
+.eyebrow{color:var(--rose)}
+h1{font:400 min(var(--t-huge),12.2vw,20svh)/.86 var(--f-display);letter-spacing:-.02em;margin:0}
+h1 span{display:block}
+.lead{max-width:34ch;margin:0}
+.actions{display:grid;gap:var(--s-item);justify-items:start}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--ink-70);font-size:var(--t-tiny);font-weight:500;margin:0;padding:0;list-style:none}
+.meta li+li::before{content:"·";margin-inline-end:24px;color:var(--rose)}
+.photo{position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.tag{position:absolute;z-index:3;background:var(--kraft);padding:24px 24px 20px;border-radius:4px;transform:rotate(-4deg);box-shadow:var(--shadow-lift);width:min(300px,72vw);display:grid;gap:4px}
+.tag::before{content:"";position:absolute;top:12px;inset-inline-start:12px;width:12px;height:12px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.tag .tiny{color:var(--ink-70);padding-inline-start:20px}
+.tag p{font:700 var(--t-clue)/1.1 var(--f-hand);margin:0}
+.stamp{position:absolute;z-index:3;width:136px;height:136px;transform:rotate(-12deg)}
+.corner{position:absolute;z-index:3;font-size:var(--t-tiny);font-weight:500}
+.corner.proof{inset-inline-start:var(--s-in);bottom:var(--s-in);color:var(--ink-70)}
+.corner.proof b{font:400 var(--t-sub)/1 var(--f-display);color:var(--cocoa);margin-inline-end:8px}
+.corner.parcel{inset-inline-end:var(--s-in);bottom:var(--s-in);background:var(--sheet);padding:8px 16px;border-radius:var(--r-pill)}
+
+@media (min-width:1024px){
+  .hero{grid-template-columns:58fr 42fr}
+  .hero-text{padding-block:64px 128px}
+  .photo{border-start-start-radius:var(--r-frame);border-end-start-radius:var(--r-frame);margin-block:16px}
+  .tag{bottom:96px;inset-inline-start:calc(58% - 120px)}
+  .stamp{top:48px;inset-inline-start:calc(58% - 68px)}
+}
+@media (max-width:1023px){
+  .hero{grid-template-rows:40svh auto;align-content:start}
+  .hero-text{align-content:start;padding-block:24px;gap:16px}
+  .photo{order:-1}
+  .tag{top:calc(40svh - 72px);inset-inline-end:var(--s-in);width:224px;padding:16px 16px 12px}
+  .tag p{font-size:24px}
+  .stamp{width:88px;height:88px;top:16px;inset-inline-start:16px}
+  .corner.proof,.corner.parcel{display:none}
+  h1{font-size:min(var(--t-huge),20vw,12svh)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="seal-shape" d="M108.4 66.5 Q108.8 73.1 105.6 78.8 Q102.4 84.5 99.4 90.5 Q96.4 96.4 90.3 99.2 Q84.2 102.0 78.6 105.1 Q72.9 108.3 66.5 110.1 Q60.0 112.0 53.7 109.7 Q47.3 107.3 41.0 105.5 Q34.8 103.7 30.4 98.8 Q26.1 93.9 20.9 89.7 Q15.8 85.5 14.0 79.2 Q12.2 72.8 11.1 66.4 Q10.0 60.0 9.9 53.3 Q9.8 46.5 13.9 41.1 Q18.0 35.8 21.3 30.2 Q24.6 24.6 29.6 20.2 Q34.5 15.8 41.0 14.7 Q47.6 13.6 53.8 11.6 Q60.0 9.5 66.4 10.8 Q72.8 12.2 79.3 13.8 Q85.8 15.4 90.0 20.6 Q94.3 25.7 98.8 30.4 Q103.3 35.0 105.3 41.2 Q107.3 47.3 107.7 53.7 Q108.0 60.0 108.4 66.5 Z"/>
+<symbol id="logo" viewBox="0 0 120 120"><use href="#seal-shape" fill="#A8505F"/><circle cx="60" cy="60" r="38" fill="none" stroke="#F4EDE3" stroke-width="1.5"/><text x="60" y="70" text-anchor="middle" font-family="Bellefair, serif" font-size="30" fill="#F4EDE3">עטופה</text></symbol>
+</defs></svg>
+
+<header class="top">
+  <a class="brand" href="#"><svg width="40" height="40"><use href="#logo"/></svg>עטופה</a>
+  <nav><a href="#">מצבי רוח</a><a href="#">מתנה</a><a href="#">מנוי</a><a href="#">שאלות</a></nav>
+  <a class="btn sm" href="#">בחרי מצב רוח</a>
+  <a class="cart" href="#">סל (0)</a>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="tiny eyebrow">רומן לפי מצב רוח · עטוף ביד</span>
+    <h1><span>דייט עיוור</span><span>עם ספר</span></h1>
+    <p class="lead">רומן שנבחר לפי מצב הרוח שלך, לא לפי הכריכה. עטוף ביד ומגיע אלייך תוך 5 ימי עסקים.</p>
+    <div class="actions">
+      <a class="btn" href="#">בחרי מצב רוח</a>
+      <ul class="meta"><li>מ-₪89</li><li>כבר קראת? מחליפים בחינם</li><li>עברית או אנגלית</li></ul>
+    </div>
+  </div>
+  <div class="photo"><img src="../public/img/hero-v1.jpg" alt="ספר עטוף בנייר חום, קשור בחוט, ועליו שלושה רמזים בכתב יד"></div>
+  <div class="tag"><span class="tiny">רמז 1 מתוך 3</span><p>הנשיקה הראשונה מגיעה בעמוד 212. כן, ספרנו.</p></div>
+  <svg class="stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="ring" d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0"/></defs>
+    <circle cx="80" cy="80" r="76" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/>
+    <circle cx="80" cy="80" r="48" fill="none" stroke="var(--rose)" stroke-width="1" stroke-dasharray="2 4"/>
+    <text font-family="Heebo" font-weight="700" font-size="13" letter-spacing="2" fill="var(--rose)"><textPath href="#ring">עטופה ביד · דייט עיוור עם ספר · מאז 2026 ·</textPath></text>
+    <use href="#logo" x="44" y="44" width="72" height="72"/>
+  </svg>
+  <p class="corner proof"><b>1,240</b>עטיפות כבר נקרעו</p>
+  <span class="corner parcel tiny">חבילה 1,241 · נעטפת עכשיו</span>
+</section>
+</body>
+</html>
