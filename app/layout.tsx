@@ -11,7 +11,8 @@ const amatic = Amatic_SC({ weight: "700", subsets: ["hebrew", "latin"], variable
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE),
+  // רק הדומיין: Next מוסיף לבד את נתיב הבסיס (/atufa) לתמונות התצוגה המקדימה, ועם SITE המלא הוא היה מופיע פעמיים
+  metadataBase: new URL(new URL(SITE).origin),
   title: "עטופה · דייט עיוור עם ספר | רומן לפי מצב הרוח",
   // doctor-ok: slop.cadence - הטקסט אושר על ידי המשתמשת ב-content.md (2026-12-20)
   description: "בוחרים מצב רוח, קורעים את העטיפה ומגלים 3 רמזים. רומן עטוף ביד מגיע אלייך תוך 5 ימי עסקים, מ-₪89. אתר הדגמה.",
