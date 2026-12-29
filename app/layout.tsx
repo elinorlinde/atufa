@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Amatic_SC, Bellefair, Heebo } from "next/font/google";
 import "./globals.css";
 import { SealSprite } from "@/components/Seal";
+import OrderSummary from "@/components/OrderSummary";
 import SmoothScroll from "@/components/SmoothScroll";
 import { SITE, asset } from "@/lib/site";
 
@@ -16,14 +17,16 @@ export const metadata: Metadata = {
   title: "עטופה · דייט עיוור עם ספר | רומן לפי מצב הרוח",
   // doctor-ok: slop.cadence - הטקסט אושר על ידי המשתמשת ב-content.md (2026-12-20)
   description: "בוחרים מצב רוח, קורעים את העטיפה ומגלים 3 רמזים. רומן עטוף ביד מגיע אלייך תוך 5 ימי עסקים, מ-₪89. אתר הדגמה.",
+  // אתר לימודי: נפתח רק מקישור, ולא מופיע בחיפוש. תצוגת השיתוף ממשיכה לעבוד
+  robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/` },
   openGraph: {
     type: "website",
+    url: `${SITE}/`,
     locale: "he_IL",
     siteName: "עטופה",
     title: "עטופה · דייט עיוור עם ספר",
-    description: "רומן שנבחר לפי מצב הרוח שלך, לא לפי הכריכה. עטוף ביד ומגיע תוך 5 ימי עסקים.",
-    images: [{ url: `${SITE}/img/hero-v1.jpg`, width: 896, height: 1152, alt: "ספר עטוף בנייר חום, קשור בחוט ורוד" }],
+    description: "רומן שנבחר לפי מצב הרוח שלך, לא לפי הכריכה. עטוף ביד ומגיע תוך 5 ימי עסקים. אתר הדגמה.",
   },
 };
 
@@ -36,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       dir="rtl"
       className={`${bellefair.variable} ${heebo.variable} ${amatic.variable}`}
       // תמונות שה-CSS משתמש בהן, עם נתיב הבסיס (ב-GitHub Pages האתר יושב תחת תת-כתובת)
-      style={{ ["--img-hero" as string]: `url(${asset("/img/hero-v2.webp")})`, ["--img-env" as string]: `url(${asset("/img/envelope-open-cut.webp")})` }}
+      style={{ ["--img-hero" as string]: `url(${asset("/img/hero-v2.webp")})`, ["--img-paper" as string]: `url(${asset("/img/kraft-paper.webp")})`, ["--img-env" as string]: `url(${asset("/img/envelope-open-cut.webp")})` }}
     >
       <head>
         {/* רשת ביטחון ללואודר: גם אם ה-JS של React לא עלה, הדף נפתח אחרי 4 שניות.
@@ -46,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a className="skip" href="#main">דלגי לתוכן</a>
         <SealSprite />
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>{children}<OrderSummary /></SmoothScroll>
         <div className="grain" aria-hidden="true" />
       </body>
     </html>

@@ -5,21 +5,17 @@ import Loader from "@/components/Loader";
 import MobileCta from "@/components/MobileCta";
 import Voices from "@/components/Voices";
 import { Faq, Footer, Header, Hero, Inside, Pricing } from "@/components/Sections";
-import { FAQ, PLANS } from "@/lib/content";
+import { FAQ } from "@/lib/content";
+import { SITE } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", name: "עטופה", url: "https://atufa.example", description: "דייט עיוור עם ספר. אתר הדגמה של מותג בדיוני." },
-    ...PLANS.map((p) => ({
-      "@type": "Product",
-      name: `עטופה · ${p.name}`,
-      description: p.gets,
-      offers: { "@type": "Offer", priceCurrency: "ILS", price: p.price.replace("₪", ""), availability: "https://schema.org/InStock" },
-    })),
+    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "עטופה", url: `${SITE}/`, description: "דייט עיוור עם ספר. אתר הדגמה של מותג בדיוני." },
+    { "@type": "WebSite", "@id": `${SITE}/#website`, name: "עטופה", url: `${SITE}/`, inLanguage: "he", publisher: { "@id": `${SITE}/#organization` } },
     {
       "@type": "FAQPage",
-      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: [f.a, f.small].filter(Boolean).join(" ").replace(/\s*(\*\s*)+/g, " ").trim() } })),
     },
   ],
 };

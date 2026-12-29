@@ -44,7 +44,7 @@ export function RoundStamp({ className, id = "ring" }: { className?: string; id?
       </defs>
       <circle cx="80" cy="80" r="76" fill="var(--paper)" stroke="var(--rose)" strokeWidth="2" />
       <g className="spin">
-        <text fontFamily="var(--font-heebo)" fontWeight="700" fontSize="13" letterSpacing="2" fill="var(--rose)">
+        <text fontFamily="var(--font-heebo)" fontWeight="700" fontSize="13" letterSpacing="2" fill="var(--rose)" style={{ direction: "ltr" }}>
           <textPath href={`#${id}`}>עטופה ביד · דייט עיוור עם ספר · מאז 2026 ·</textPath>
         </text>
       </g>
@@ -61,11 +61,9 @@ export function TearEdge({ side = "top", seed = 7 }: { side?: "top" | "bottom"; 
   const pts: string[] = ["0,28"];
   for (let x = 0; x <= 1200; x += 24) pts.push(`${x},${(4 + rnd() * 20).toFixed(1)}`);
   pts.push("1200,28");
+  // הקרע הוא מסכה, כדי שהקצה יהיה מאותו נייר עם סיבים כמו האזור שלידו
+  const mask = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" preserveAspectRatio="none"><polygon points="${pts.join(" ")}"/></svg>`);
   return (
-    <div className={`tear-edge ${side}`} aria-hidden="true">
-      <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
-        <polygon points={pts.join(" ")} fill="currentColor" />
-      </svg>
-    </div>
+    <div className={`tear-edge edge-${side}`} style={{ ["--tear" as string]: `url("data:image/svg+xml,${mask}")` }} aria-hidden="true" />
   );
 }

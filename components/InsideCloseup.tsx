@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { asset } from "@/lib/site";
 
@@ -19,16 +18,21 @@ export default function InsideCloseup({ notes }: { notes: Ann[] }) {
   useEffect(() => {
     const el = root.current!;
     const svg = el.querySelector<SVGSVGElement>(".cu-lines")!;
+    // מיקום לפי הפריסה עצמה (offset), בלי ההזזה הזמנית של אנימציית הכניסה
+    const at = (n: HTMLElement) => {
+      let x = 0, y = 0;
+      for (let p: HTMLElement | null = n; p && p !== el; p = p.offsetParent as HTMLElement | null) { x += p.offsetLeft; y += p.offsetTop; }
+      return { x, y, w: n.offsetWidth, h: n.offsetHeight };
+    };
     const draw = () => {
-      const box = el.getBoundingClientRect();
-      svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+      svg.setAttribute("viewBox", `0 0 ${el.offsetWidth} ${el.offsetHeight}`);
       const pins = [...el.querySelectorAll<HTMLElement>(".cu-pin")];
       const cards = [...el.querySelectorAll<HTMLElement>(".cu-note")];
       svg.querySelectorAll("path").forEach((p, i) => {
-        const a = pins[i].getBoundingClientRect();
-        const c = cards[i].getBoundingClientRect();
-        const x1 = a.left + a.width / 2 - box.left, y1 = a.top + a.height / 2 - box.top;
-        const x2 = c.left + c.width / 2 - box.left, y2 = c.top - box.top - 8;
+        const a = at(pins[i]);
+        const c = at(cards[i]);
+        const x1 = a.x + a.w / 2, y1 = a.y + a.h / 2;
+        const x2 = c.x + c.w / 2, y2 = c.y - 8;
         p.setAttribute("d", `M ${x1} ${y1} L ${x2} ${y2}`);
         const len = p.getTotalLength();
         p.style.strokeDasharray = `${len}`;
@@ -51,7 +55,12 @@ export default function InsideCloseup({ notes }: { notes: Ann[] }) {
   return (
     <div className="closeup" ref={root}>
       <div className="cu-photo" data-reveal>
-        <Image src={asset("/img/inside-close-v3.webp")} alt="חבילה פתוחה מלמעלה: נייר חום קרוע, ספר בכריכת בד ורודה עם סימנייה, פתק קראפט, חוט וחותמת שעווה, באור בוקר חם" fill sizes="(min-width: 1024px) 1200px, 100vw" />
+        {/* בטלפון קובץ נפרד: בדיוק החלון 4:5 שרואים, באותה חדות */}
+        <picture>
+          <source media="(max-width: 639px)" srcSet={asset("/img/inside-close-v3-m.webp")} width={900} height={1125} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset("/img/inside-close-v3.webp")} width={2000} height={1125} loading="lazy" decoding="async" alt="חבילה פתוחה מלמעלה: נייר חום קרוע, ספר בכריכת בד ורודה עם סימנייה, פתק קראפט, חוט וחותמת שעווה, באור בוקר חם" />
+        </picture>
         {notes.map((n, i) => (
           <span key={n.k} className="cu-pin" style={{ ["--l" as string]: `${n.x * 100}%`, ["--t" as string]: `${n.y * 100}%`, ["--ml" as string]: `${toMobile(n.mx ?? n.x)}%`, ["--mt" as string]: `${(n.my ?? n.y) * 100}%`, ["--i" as string]: i }} aria-hidden="true">{i + 1}</span>
         ))}

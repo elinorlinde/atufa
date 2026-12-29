@@ -8,7 +8,7 @@ export default function MobileCta() {
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     const hero = document.getElementById("top");
-    const zones = ["moods", "heat", "unwrap"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const zones = ["moods-area", "heat", "unwrap"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     // בפוטר הפס הצף מסתיר את שורת ה-© ואת שורת ההדגמה
     const foot = document.querySelector<HTMLElement>("footer.foot");
     if (foot) zones.push(foot);

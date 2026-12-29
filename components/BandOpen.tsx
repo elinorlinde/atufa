@@ -17,7 +17,7 @@ export default function BandOpen() {
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const band = ref.current!.parentElement as HTMLElement;
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: band, start: "top 92%", end: "top 24%", scrub: 0.6, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: band, start: "top 92%", end: "top 32%", scrub: 0.6, invalidateOnRefresh: true },
       });
       tl.fromTo(band, { clipPath: "inset(4% 58% 4% 0% round 24px)" }, { clipPath: "inset(-4% 0% -4% 0% round 0px)", ease: "power2.inOut" } /* שלילי: שהקצוות הקרועים (24px מחוץ לרצועה) לא ייחתכו */, 0)
         .fromTo(ref.current, { opacity: 1 }, { opacity: 0, ease: "none" }, 0.15);

@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+// לא חוסמים כאן: מנוע חיפוש חייב להיכנס לדף כדי לראות את ה-noindex שב-layout
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/" }], sitemap: `${SITE}/sitemap.xml` };
+  return { rules: [{ userAgent: "*", allow: "/" }] };
 }

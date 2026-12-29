@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { MOTION_OK } from "@/lib/motion";
-import Link from "next/link";
+import MoodLink from "./MoodLink";
 import { Seal } from "./Seal";
 import { asset } from "@/lib/site";
 
@@ -34,7 +34,7 @@ export default function Voices() {
       {/* תחריט דהוי: תחנת אוטובוס עם ספר פתוח על הספסל, כמו בציטוט של נועה */}
       {/* doctor-ok: next.raw-img - תחריט רקע דקורטיבי, נטען lazy ומקבל גודל ב-CSS */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="sec-ink voices-ink" src={asset("/art/bus-stop.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img className="sec-ink voices-ink" src={asset("/art/bus-stop.webp")} width={720} height={568} alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <div className="wrap">
         <h2 className="sr" id="voices-title" data-layout-ok="כותרת לקוראי מסך בלבד, מוסתרת">קוראות מספרות</h2>
         <div className="letter">
@@ -42,7 +42,7 @@ export default function Voices() {
             <span className="q-mark" aria-hidden="true">”</span>
             <blockquote>קרעתי את הנייר בתחנת האוטובוס, כי לא יכולתי לחכות עד הבית.</blockquote>
             <figcaption className="who">נועה, 27 · בחרה &quot;מאויבים לאוהבים&quot;</figcaption>
-            <Link className="link" href="/#moods">לפתוח את הדייט של נועה</Link>
+            <MoodLink className="link" slug="enemies">לפתוח את הדייט של נועה</MoodLink>
           </figure>
         </div>
         <ul className="small">

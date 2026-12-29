@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLenis } from "lenis/react";
 import type { Mood } from "@/lib/content";
+import { asset } from "@/lib/site";
 
 type Props = {
   mood: Mood;
@@ -44,6 +45,8 @@ export default function MoodSpotlight({ mood, origin, tilt, onChoose, onClose }:
     document.documentElement.style.overflow = "hidden";
     origin.style.visibility = "hidden";
     let t = 0;
+    // הפוקוס עובר לחלון מיד, ואחרי ההיפוך לכפתור הבחירה (אלא אם כבר עברו הלאה עם Tab)
+    dialog.current?.focus({ preventScroll: true });
     if (reduced) {
       setPhase("flipped");
       chooseBtn.current?.focus();
@@ -51,7 +54,7 @@ export default function MoodSpotlight({ mood, origin, tilt, onChoose, onClose }:
       fly.current!.animate([{ transform: fromOrigin() }, { transform: "none" }], { duration: 760, easing: EASE, fill: "backwards" });
       t = window.setTimeout(() => {
         setPhase("flipped");
-        chooseBtn.current?.focus({ preventScroll: true });
+        if (document.activeElement === dialog.current) chooseBtn.current?.focus({ preventScroll: true });
       }, 900);
     }
     return () => {
@@ -89,9 +92,9 @@ export default function MoodSpotlight({ mood, origin, tilt, onChoose, onClose }:
   });
 
   return createPortal(
-    <div className="spotlight" data-layout-ok="חלון מעל הדף: הטקסט שמאחור מטושטש בכוונה" data-phase={phase} style={{ ["--m" as string]: mood.color }}>
+    <div className="spotlight" data-lenis-prevent data-layout-ok="חלון מעל הדף: הטקסט שמאחור מטושטש בכוונה" data-phase={phase} style={{ ["--m" as string]: mood.color }}>
       <div className="spot-backdrop" onClick={() => leave(onClose)} aria-hidden="true" />
-      <div className="spot-stage" ref={dialog} role="dialog" aria-modal="true" aria-labelledby="spot-name">
+      <div className="spot-stage" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="spot-name">
         <button type="button" className="spot-close" onClick={() => leave(onClose)} aria-label="חזרה לשולחן">✕</button>
         <div className="spot-text">
           <span className="tiny eyebrow">מצב רוח</span>
@@ -101,7 +104,7 @@ export default function MoodSpotlight({ mood, origin, tilt, onChoose, onClose }:
         <div className="spot-fly" ref={fly}>
           <div className="spot-card">
             <div className="spot-face front">
-              <Image src={mood.img} alt="" fill sizes="(min-width: 900px) 480px, 80vw" />
+              <Image src={asset(mood.img)} alt="" fill sizes="(min-width: 900px) 480px, 80vw" />
             </div>
             <div className="spot-face back">
               <span className="spot-ribbon" aria-hidden="true" />

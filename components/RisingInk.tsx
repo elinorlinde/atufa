@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 
 /**
  * אותיות שמתרוממות מהדף (מקורי, ברוח rising-ink): ליד העכבר האותיות קמות מהקראפט בתלת-ממד ומטילות צל,
@@ -36,9 +36,12 @@ export default function RisingInk({ text, id, className }: { text: string; id?: 
   return (
     <h2 ref={ref} id={id} className={`rising-ink ${className ?? ""}`} aria-label={text}>
       {text.split(" ").map((w, wi) => (
-        <span key={wi} className="ri-w" aria-hidden="true">
-          {[...w].map((c, ci) => <span key={ci} className="ri-l" style={{ ["--n" as string]: n++ }}>{c}</span>)}
-        </span>
+        <Fragment key={wi}>
+          {wi > 0 && " "}
+          <span className="ri-w" aria-hidden="true">
+            {[...w].map((c, ci) => <span key={ci} className="ri-l" style={{ ["--n" as string]: n++ }}>{c}</span>)}
+          </span>
+        </Fragment>
       ))}
     </h2>
   );

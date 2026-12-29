@@ -30,16 +30,16 @@ export default function RollingNumber({ value, className }: { value: string; cla
   const chars = value.split("");
   let di = 0;
   return (
-    <span ref={ref} className={`roll ${go ? "go" : ""} ${className ?? ""}`} aria-label={value} dir="ltr">
+    <span ref={ref} className={`roll ${go ? "go" : ""} ${className ?? ""}`} dir="ltr">
+      {/* המספר עצמו, לקוראי מסך ולמנועי חיפוש. הספרות המתגלגלות מצוירות ב-CSS ולא נכנסות לטקסט */}
+      <span className="sr">{value}</span>
       {chars.map((c, i) => {
-        if (!/\d/.test(c)) return <span key={i} className="roll-sep" aria-hidden="true">{c}</span>;
+        if (!/\d/.test(c)) return <span key={i} className="roll-sep" data-c={c} aria-hidden="true" />;
         const d = Number(c);
         const idx = di++;
         return (
-          <span key={i} className="reel" aria-hidden="true">
-            <span className="strip" style={{ ["--d" as string]: d, ["--i" as string]: idx }}>
-              {Array.from({ length: 10 }, (_, n) => <span key={n}>{n}</span>)}
-            </span>
+          <span key={i} className="reel" data-c={c} aria-hidden="true">
+            <span className="strip" style={{ ["--d" as string]: d, ["--i" as string]: idx }} />
           </span>
         );
       })}

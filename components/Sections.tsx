@@ -7,7 +7,11 @@ import InsideCloseup from "./InsideCloseup";
 import RollingNumber from "./RollingNumber";
 import Reveal from "./Reveal";
 import { RoundStamp, Seal, TearEdge } from "./Seal";
-import { FAQ, PLANS } from "@/lib/content";
+import Cart from "./Cart";
+import MoodLink from "./MoodLink";
+import OrderButton from "./OrderButton";
+import { FAQ, MOODS, PLANS } from "@/lib/content";
+import type { PlanId } from "@/lib/date-store";
 
 import { CtaButton } from "./Cta";
 import { asset } from "@/lib/site";
@@ -31,7 +35,7 @@ export function Header() {
           </ul>
         </nav>
         <CtaButton className="sm">בחרי מצב רוח</CtaButton>
-        <Link className="cart" href="/#order" aria-label="הסל שלך, 0 פריטים">סל (0)</Link>
+        <Cart />
         <MobileMenu />
       </div>
     </header>
@@ -45,11 +49,11 @@ export function Hero() {
       <HeroMotion />
       {/* תחריט דהוי של פינת קריאה, מאחורי הטקסט (magnific.md: בהירו מקום, לא אלמנט) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="hero-ink" src={asset("/art/reading-corner.webp")} alt="" aria-hidden="true" decoding="async" />
+      <img className="hero-ink" src={asset("/art/reading-corner.webp")} alt="" width={640} height={399} aria-hidden="true" loading="lazy" fetchPriority="low" decoding="async" />
       <div className="hero-text">
         <span className="tiny eyebrow rise">רומן לפי מצב רוח · עטוף ביד</span>
         <h1 id="hero-title" data-layout-ok="ריווח שורות צפוף בכוונה (0.86). תיבות הגופן חופפות, אבל הדיו של שתי השורות לא נוגע">
-          <span className="ln">דייט עיוור</span>
+          <span className="ln">דייט עיוור</span>{" "}
           <span className="ln">עם ספר</span>
         </h1>
         <p className="lead rise">רומן שנבחר לפי מצב הרוח שלך, ועטוף כך שלא תדעי מה בפנים. מגיע אלייך תוך 5 ימי עסקים.</p>
@@ -64,15 +68,13 @@ export function Hero() {
       </div>
       <div className="hero-photo" data-layout-ok="התמונה גדולה ב-8% בכוונה בשביל הפרלקס, והעודף נחתך ב-overflow">
         <Parallax amount={8}>
-          <Image
-            src={asset("/img/hero-v2.webp")}
-            alt="ספר עטוף בנייר חום וקשור בחוט ורוד עם חותמת שעווה, על שולחן עץ בפינת קריאה מוארת עם כורסה, צמחים ופרחים"
-            fill
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            preload
-            fetchPriority="high"
-            loading="eager"
-          />
+          {/* שני קבצים: בייצוא סטטי אין הקטנה אוטומטית, והטלפון היה מוריד את הקובץ המלא */}
+          <link rel="preload" as="image" href={asset("/img/hero-v2-828.webp")} media="(max-width: 1023px)" fetchPriority="high" />
+          <link rel="preload" as="image" href={asset("/img/hero-v2.webp")} media="(min-width: 1024px)" fetchPriority="high" />
+          <picture>
+            <source media="(max-width: 1023px)" srcSet={asset("/img/hero-v2-828.webp")} width={828} height={1035} />
+            <img src={asset("/img/hero-v2.webp")} width={1400} height={1750} fetchPriority="high" alt="ספר עטוף בנייר חום וקשור בחוט ורוד עם חותמת שעווה, על שולחן עץ בפינת קריאה מוארת עם כורסה, צמחים ופרחים" />
+          </picture>
         </Parallax>
         {/* נייר עטיפה שנקרע באמצע ונפתח כשהדף עולה */}
         <span className="tear a" aria-hidden="true" />
@@ -138,7 +140,7 @@ export function Pricing() {
               </p>
               <h3 className="name">{p.name}</h3>
               <p className="gets">{p.gets}</p>
-              <CtaButton href="/#moods">{p.cta}</CtaButton>
+              <OrderButton plan={p.id as PlanId}>{p.cta}</OrderButton>
               <p className="small">{p.small}</p>
             </li>
           ))}
@@ -164,12 +166,11 @@ export function Faq() {
     <section className="section faq" id="faq" aria-labelledby="faq-title">
       {/* תחריט דהוי: מדף ספרים עם חבילות עטופות, מתחת לעמודת הכותרת */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="sec-ink faq-ink" src={asset("/art/bookshelf.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img className="sec-ink faq-ink" src={asset("/art/bookshelf.webp")} width={900} height={492} alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <div className="wrap grid">
         <div className="sticky">
           <span className="tiny eyebrow">שאלות</span>
           <h2 className="title" id="faq-title">מה שואלות לפני הדייט הראשון</h2>
-          <Link className="link" href="/#faq">לכל השאלות</Link>
           <CtaButton>בחרי מצב רוח</CtaButton>
         </div>
         <div>
@@ -203,14 +204,14 @@ export function Footer() {
             <RoundStamp className="foot-stamp" id="ring-foot" />
           </div>
           <nav aria-labelledby="f1"><h2 id="f1">החוויה</h2><ul>
-            {["פרפרים בבטן", "לב שבור", "מאויבים לאוהבים", "אהבה אסורה", "רומן של קיץ", "בא לי לבכות"].map((m) => <li key={m}><Link href="/#moods">{m}</Link></li>)}
+            {MOODS.map((m) => <li key={m.slug}><MoodLink slug={m.slug}>{m.name}</MoodLink></li>)}
           </ul></nav>
           <nav aria-labelledby="f2"><h2 id="f2">להזמין</h2><ul><li><Link href="/#order">לעצמי</Link></li><li><Link href="/#order">במתנה</Link></li><li><Link href="/#order">מנוי</Link></li></ul></nav>
-          <nav aria-labelledby="f3"><h2 id="f3">עזרה</h2><ul><li><Link href="/#faq">שאלות נפוצות</Link></li><li><Link href="/#faq">משלוחים והחזרות</Link></li><li><Link href="/#top">הסיפור שלנו</Link></li></ul></nav>
-          <nav aria-labelledby="f4"><h2 id="f4">עקבו אחרינו</h2><ul><li><Link href="/#top">אינסטגרם</Link></li><li><Link href="/#top">טיקטוק</Link></li></ul></nav>
+          <nav aria-labelledby="f3"><h2 id="f3">עזרה</h2><ul><li><Link href="/#faq">שאלות נפוצות</Link></li><li><Link href="/#faq">משלוחים והחזרות</Link></li><li><Link href="/about">הסיפור שלנו</Link></li></ul></nav>
+          <nav aria-labelledby="f4"><h2 id="f4">עקבו אחרינו</h2><ul><li><Link href="/social#instagram">אינסטגרם</Link></li><li><Link href="/social#tiktok">טיקטוק</Link></li></ul></nav>
         </div>
         <div className="legal">
-          <ul><li><Link href="/#top">תקנון</Link></li><li><Link href="/#top">פרטיות</Link></li><li><Link href="/#top">הצהרת נגישות</Link></li></ul>
+          <ul><li><Link href="/terms">תקנון</Link></li><li><Link href="/privacy">פרטיות</Link></li><li><Link href="/accessibility">הצהרת נגישות</Link></li></ul>
           <p><b>אתר הדגמה.</b> עטופה הוא מותג בדיוני. המחירים, הציטוטים והמספרים באתר הם דוגמה, ואין כאן מכירה אמיתית.</p>
           <p>© 2026 עטופה</p>
         </div>

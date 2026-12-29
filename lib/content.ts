@@ -2,6 +2,7 @@
 
 export type MoodSlug = "butterflies" | "heartbreak" | "enemies" | "forbidden" | "summer" | "cry";
 export type Heat = "sweet" | "warm" | "hot";
+export type Lang = "he" | "en";
 
 export type Mood = {
   slug: MoodSlug;
@@ -107,6 +108,11 @@ export const HEATS: { id: Heat; name: string; desc: string; flames: number }[] =
   { id: "hot", name: "לוהט", desc: "סצנות מפורשות. לא לקריאה באוטובוס.", flames: 3 },
 ];
 
+export const LANGS: { id: Lang; name: string }[] = [
+  { id: "he", name: "עברית" },
+  { id: "en", name: "אנגלית" },
+];
+
 export const STEPS = [
   { t: "בוחרות מצב רוח.", d: "מספיק לדעת מה את מרגישה היום. ואם בא לך, בוחרות גם רמת חום." },
   { t: "העטיפה נקרעת.", d: "מתחתיה שלושה רמזים בכתב יד, בלי שם הספר ובלי ספוילרים." },
@@ -168,6 +174,6 @@ export const FAQ: { q: string; a: string; small?: string }[] = [
   { q: "כמה זמן לוקח?", a: "עד 5 ימי עסקים מההזמנה ועד הדלת. ואנחנו עוטפות כל ספר ביד." },
   {
     q: "אפשר לשלוח כמתנה?",
-    a: "כן. דייט במתנה עולה ₪119 וכולל קופסה ופתק אישי ממך. לא יודעת מה היא אוהבת? יש לנו שאלון של 3 שאלות.",
+    a: "כן. דייט במתנה עולה ₪119 וכולל קופסה ופתק אישי ממך. לא יודעת מה היא אוהבת? לחצי על \"הפתיעו אותי\", ונבחר מצב רוח בשבילך.",
   },
 ];

@@ -1,0 +1,15 @@
+# עדכוני חבילות פעם בשבוע, ורק לגרסאות שכבר בחוץ 7 ימים
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

@@ -36,8 +36,13 @@ export default function MobileMenu() {
       }
     };
     addEventListener("keydown", onKey);
+    // סיבוב הטלפון או הגדלת החלון: מ-1024 יש תפריט רגיל, והדף לא נשאר נעול
+    const wide = matchMedia("(min-width: 1024px)");
+    const onWide = () => { if (wide.matches) setOpen(false); };
+    wide.addEventListener("change", onWide);
     return () => {
       removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
       document.documentElement.classList.remove("menu-open");
       lenis?.start();
     };
@@ -49,7 +54,7 @@ export default function MobileMenu() {
         <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
       </button>
       {mounted && createPortal(
-      <div id="mobile-menu" ref={sheet} className="menu-sheet" data-open={open} hidden={!open} onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
+      <div id="mobile-menu" ref={sheet} className="menu-sheet" data-lenis-prevent data-open={open} hidden={!open} onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
         <nav aria-label="תפריט">
           <ul>
             {LINKS.map((l, i) => (

@@ -20,7 +20,7 @@ export default function Reveal({ children, className, as = "div", id }: Props) {
         if (!items.length) return;
         gsap.from(items, {
           y: 56,
-          autoAlpha: 0, // at 0 also visibility:hidden, so a hidden item never blocks clicks
+          opacity: 0, // opacity ולא autoAlpha: visibility:hidden היה גורם ל-Tab לדלג על כפתורי ההזמנה
           duration: 1.1,
           ease: "expo.out",
           stagger: 0.08,

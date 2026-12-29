@@ -21,6 +21,7 @@
 /build
 
 # misc
+.site-checks/
 .DS_Store
 *.pem
 
