@@ -17,7 +17,7 @@ export default function DemoPage({ eyebrow, title, lead, children }: { eyebrow: 
             <h1 className="title">{title}</h1>
             <p className="lead muted">{lead}</p>
           </header>
-          <div className="doc-sheet">{children}<RoundStamp className="doc-stamp" id="ring-doc" /></div>
+          <div className="doc-sheet">{children}<RoundStamp className="doc-stamp" /></div>
           <CtaButton>בחרי מצב רוח</CtaButton>
         </div>
       </main>

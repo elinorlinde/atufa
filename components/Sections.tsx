@@ -84,7 +84,7 @@ export function Hero() {
         <span className="tiny">רמז 1 מתוך 3</span>
         <p>הנשיקה הראשונה מגיעה בעמוד <span className="n">212</span>. כן, ספרנו.</p>
       </div>
-      <RoundStamp className="stamp" id="ring-hero" />
+      <RoundStamp className="stamp" />
       <p className="corner proof">
         <b className="n"><RollingNumber value="1,240" /></b> עטיפות כבר נקרעו
       </p>
@@ -201,7 +201,7 @@ export function Footer() {
               <span>עטופה</span>
             </Link>
             <p className="tiny" style={{ marginTop: 12, color: "rgba(244,237,227,.78)" }}>דייט עיוור עם ספר</p>
-            <RoundStamp className="foot-stamp" id="ring-foot" />
+            <RoundStamp className="foot-stamp" />
           </div>
           <nav aria-labelledby="f1"><h2 id="f1">החוויה</h2><ul>
             {MOODS.map((m) => <li key={m.slug}><MoodLink slug={m.slug}>{m.name}</MoodLink></li>)}

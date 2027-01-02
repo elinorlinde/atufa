@@ -19,7 +19,7 @@ export default function FinalCta() {
       <TearEdge side="top" seed={57} />
       <span className="twine" aria-hidden="true" />
       <div className="wrap inner">
-        <RoundStamp className="wax" id="ring-final" />
+        <RoundStamp className="wax" />
         <RisingInk className="huge" id="final-title" text="הדייט הבא שלך כבר עטוף" />
         <p className="lead">בחרי מצב רוח, קרעי את הנייר ותגלי מי מחכה לך. הוא יגיע אלייך תוך 5 ימי עסקים.</p>
         <CtaButton>בחרי מצב רוח</CtaButton>

@@ -35,18 +35,35 @@ export function Seal({ kind = "logo", className, style, label }: SealProps) {
   );
 }
 
+/**
+ * הטקסט סביב החותמת, אות אחר אות. ספארי הופך את סדר האותיות והמילים בעברית על textPath,
+ * ולכן כל אות מקבלת זווית משלה, נגד כיוון השעון. הספרות מסודרות הפוך כדי שהשנה תיקרא משמאל לימין.
+ */
+const RING_WORDS = ["דייט עיוור עם ספר", " · מאז ", "6202", " · עטופה ביד · "];
+// רוחב כל אות ב-Heebo 700, ביחס לגודל הגופן
+const ADVANCE: Record<string, number> = { "0": .57, "2": .57, "6": .57, " ": .25, "·": .3, א: .67, ב: .54, ד: .56, ה: .62, ו: .32, ז: .39, ט: .64, י: .34, ם: .66, מ: .66, ס: .65, ע: .62, פ: .66, ר: .5 };
+const RING = (() => {
+  const size = 13, r = 62;
+  const chars = [...RING_WORDS.join("")];
+  const width = (c: string) => (ADVANCE[c] ?? .6) * size;
+  const gap = (2 * Math.PI * r - chars.reduce((n, c) => n + width(c), 0)) / chars.length; // הרווח מתחלק שווה, בלי תפר
+  const lead = [...RING_WORDS[0]].reduce((n, c) => n + width(c) + gap, 0) / 2; // "דייט עיוור עם ספר" במרכז למעלה
+  let at = -lead;
+  return chars.map((c) => {
+    const w = width(c) + gap;
+    const angle = -((at + w / 2) / r) * (180 / Math.PI);
+    at += w;
+    return { c, angle: angle.toFixed(2) };
+  }).filter((l) => l.c !== " ");
+})();
+
 /** חותמת עגולה עם טקסט מסביב: "עטופה ביד". אלמנט סוגר ומיתוג באותו רגע (craft §2). */
-export function RoundStamp({ className, id = "ring" }: { className?: string; id?: string }) {
+export function RoundStamp({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 160 160" aria-hidden="true">
-      <defs>
-        <path id={id} d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" />
-      </defs>
       <circle cx="80" cy="80" r="76" fill="var(--paper)" stroke="var(--rose)" strokeWidth="2" />
-      <g className="spin">
-        <text fontFamily="var(--font-heebo)" fontWeight="700" fontSize="13" letterSpacing="2" fill="var(--rose)" style={{ direction: "ltr" }}>
-          <textPath href={`#${id}`}>עטופה ביד · דייט עיוור עם ספר · מאז 2026 ·</textPath>
-        </text>
+      <g className="spin" fontFamily="var(--font-heebo)" fontWeight="700" fontSize="13" textAnchor="middle" fill="var(--rose)">
+        {RING.map((l, i) => <text key={i} x="80" y="18" transform={`rotate(${l.angle} 80 80)`}>{l.c}</text>)}
       </g>
       <circle cx="80" cy="80" r="48" fill="none" stroke="var(--rose)" strokeWidth="1" strokeDasharray="2 4" />
       <use href="#logo" x="44" y="44" width="72" height="72" />
